@@ -1,8 +1,14 @@
-Documentación Técnica Maestra del Proyecto: Sigil
+# Documentación Técnica Maestra del Proyecto: *Sigil*
 
-Motor: RPG Maker VX Ace (RGSS3 / Ruby 1.9.2)
-Resolución: 640 × 480 px (Viewport panorámico corregido)
-Estilo: Dark Fantasy / Monster-Taming Táctico / Dungeon Crawler Roguelite
+**Motor:** RPG Maker VX Ace (RGSS3 / Ruby 1.9.2)  
+**Resolución:** 640 × 480 px (Viewport panorámico corregido)  
+**Estilo:** Dark Fantasy / Monster-Taming Táctico / Dungeon Crawler Roguelite
+
+---
+
+## 1. Visión General y Arquitectura del Sistema
+
+El proyecto *Sigil* redefine por completo el motor base de RPG Maker VX Ace mediante una arquitectura modular escrita en RGSS3. Transforma el JRPG clásico por turnos en un RPG de domesticación de monstruos de fantasía oscura con mecánicas tácticas de 1 contra 1, muerte castigada por sellos de alma, exploración nodal de mazmorras y una interfaz acorazada de estilo gótico inquisitorial.
 
 ```text
 +---------------------------------------------------------------------------------------+
