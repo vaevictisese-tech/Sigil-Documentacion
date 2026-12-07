@@ -703,3 +703,111 @@ Scene_ItemBase#use_item / Scene_Inventario#use_item
 | `[user_buff:stat:etapa]` | Aplica incremento de etapas sobre el propio usuario al atacar. | 159 |
 | `[user_escudo_dano:N]` | Forja un escudo protector igual al N% del daño real infligido. | 132 |
 | `[user_escudo:N]` / `[escudo:N]` | Otorga una barrera rúnica de N puntos de absorción planos. | 132 |
+
+#### C. En Monstruos y Enemigos (Database -> Enemies & Actors)
+
+| Etiqueta | Función | Script Responsable |
+| :--- | :--- | :--- |
+| `[actor:ID]` | Asigna el ID del actor base que define apariencia, stats y tipos del enemigo. | 128 |
+| `[nivel:N]` o `[nivel:A-B]` | Fija el nivel del enemigo o un rango aleatorio (inmune al escalado de zona). | 128, 135 |
+| `[nivel_base:N]` | Piso mínimo garantizado para un Jefe en combates de historia y revanchas. | 186 |
+| `[bst:N]` | Base Stat Total del monstruo (por defecto 300). | 128, 173 |
+| `[arquetipo:nombre]` | Distribución porcentual de estadísticas base (*coloso, tanque, berserker, etc.*). | 128, 173 |
+| `[etapa:nombre]` | Etapa evolutiva (*inicial, intermedio, adulto, mitico*) y tope de forja de rango. | 134 |
+| `[rango:N]` | Rango de forja rúnica del enemigo (0 a III). | 134 |
+| `[boss]` o `[jefe]` | Aplica zoom de jefe, lógica de fases múltiples y oculta anuncios de reliquias. | 144, 185, 207 |
+| `[elite]` | Identifica al enemigo como Élite (aumenta escala de EXP y botín). | 136, 185 |
+| `[fases_vida:N]` | Cantidad de sellos/barras de vida consecutivas del combate de Jefe. | 185 |
+| `[pasiva_fija:Nombre]` | Pasiva garantizada durante todo el encuentro del Jefe. | 185 |
+| `[pasiva_fase_N:Nombre]` | Pasiva específica que se activa al entrar en la Fase N. | 185 |
+| `[reliquia_arma:ID]` | Fuerza al enemigo a portar el arma con ese ID exacto. | 144 |
+| `[reliquia_armadura:ID]` | Fuerza al enemigo a portar la armadura/talismán con ese ID exacto. | 144 |
+| `[ia_manual]` | Desactiva la IA táctica avanzada y usa la toma de decisiones por defecto de VX Ace. | 130 |
+| `[captura:N]` | Tasa base de captura (0 a 255). 0 hace al monstruo inmune a Sigils. | 143 |
+
+#### D. En Propiedades del Mapa y Eventos
+
+| Etiqueta | Ubicación | Función | Script Responsable |
+| :--- | :--- | :--- | :--- |
+| `[clima:nombre]` | Nota del Mapa | Fija un clima atmosférico continuo en exploración y batallas. | 145 |
+| `[dark:N]` o `[:tinte]` | Nota del Mapa | Oscuridad ambiental fija (0-255) y tinte (*frio, calido, verde, rojo, violeta*). | 170 |
+| `[toque_de_queda]` | Nota del Mapa | Activa campanas y transición cinematográfica nocturna a las 19:00 hs. | 170 |
+| `[niebla:estilo]` | Nota del Mapa | Capa procedural de niebla (*ceniza, pantano, espectral, nubes*). | 171 |
+| `[niebla_fija]` | Nota del Mapa | Niebla permanente activa las 24 horas sin sorteo diario de clima. | 171 |
+| `[pool_salvaje:ID:peso]` | Nota del Mapa | Tropas de combate que aparecen en el mapa con ponderación de peso. | 194 |
+| `[respawn:N]` / `[N m]` | Mapa / Evento | Días o meses (15 días) para que reaparezcan los monstruos roaming derrotados. | 194 |
+| `[mineria_rangoN]` | Nota del Mapa | Activa el mapa como zona minera habilitando menas de rango 1 a N. | 196 |
+| `[mineria_max:N]` | Nota del Mapa | Cupo máximo de menas activas simultáneas en el mapa. | 196 |
+| `[roaming]` o `[salvaje]` | Nota de Evento | Convierte al evento en un monstruo visible con IA de patrulla y persecución. | 194 |
+| `[conducta:tipo]` | Mapa / Evento | Comportamiento del roaming (*normal, agresivo, cauto, emboscada, huidizo*). | 194 |
+| `[light:radio:tipo:est]` | Nombre / Comentario | Fuente de luz en evento (radio en px, color y estilo de parpadeo). | 170 |
+| `[puerta:direccion]` | Nombre de Evento | Puerta nodal de mazmorra (*norte, sur, este, oeste*). | 176 |
+| `[pasillo:direccion]` | Nombre de Evento | Salida de extremo de pasillo de mazmorra. | 176 |
+| `[slot_antorcha]` | Nombre de Evento | Hueco de pasillo que genera un pebetero interactivo de hierro. | 180 |
+| `[slot_cadaver]` | Nombre de Evento | Hueco de pasillo que genera un cadáver saqueable. | 180 |
+| `[slot_sombra]` | Nombre de Evento | Hueco de pasillo que genera una sombra acechante hostil. | 180 |
+| `[mision:ID]` | Nombre de Evento | Vincula la presencia del evento al estado activo del contrato ID. | 190 |
+| `[punto_guardado]` | Nombre de Evento | Monolito de guardado táctico gratuito. | 179 |
+
+## 4. Reglas del Proyecto y Puntos Sensibles
+
+### 4.1. Orden de Carga Estricto y Conflictos Potenciales
+
+El orden numérico de los archivos `.txt` debe respetarse rigurosamente en el Editor de Scripts de RPG Maker VX Ace:
+
+1. **`00_BASE_PANTALLA` y `00_BASE_ETIQUETAS` deben ir primero:** Cualquier script que inicialice buffers gráficos (como `17_MODULO_VISUAL_BATTLER`) o lea notas al compilarse fallará si la pantalla no tiene su resolución de 640 × 480 px o si el módulo `Etiquetas` no está instanciado.
+2. **`13_MODULO_PRIORIDAD_Y_PROTECCION` debe cargar después de `10_MODULO_DESPERTAR`:** Ambos scripts intervienen en `BattleManager.make_action_orders`. El Despertar de Viento (*Ráfaga*) otorga prioridad absoluta; el módulo 13 debe ser el último en ejecutar el ordenamiento para superponer la Ráfaga sobre las prioridades nativas (`[prioridad:N]`) y la velocidad pura.
+3. **`19_MODULO_BALANCE` redefine el daño base:** Sustituye la fórmula de estadísticas del módulo 01 y la fórmula de daño de `Game_Battler`. Todo módulo que calcule o estime daño (`EnemyAI`, `Habilidades Especiales`, `VisualBattler`) depende de los métodos `dano_base` y `param_base` de este script.
+4. **`17_MODULO_VISUAL_BATTLER` debe ser el último script de la lista:** Realiza hooks sobre el ciclo completo de animación, reemplaza el dibujo de sprites de batalla, intercepta el daño para coordinar la cámara, hit-stop, destellos y números flotantes.
+
+### 4.2. Convenciones de Sobrescritura y Patrón Alias
+
+* **Protección de partidas guardadas:** Al añadir nuevas variables a `Game_System` o `Game_Actor`, siempre utilizar lectores con operador de asignación condicional o fallback:
+
+  ```ruby
+  def variable_propia
+    @variable_propia ||= VALOR_POR_DEFECTO
+  end
+  ```
+
+* **Evitar re-alias en caliente:** Todo hook que utilice `alias` en clases cuyos métodos puedan ser recargados en pruebas de batalla (`$BTEST`) debe protegerse comprobando que el alias no exista previamente:
+
+  ```ruby
+  alias nuevo_metodo metodo_original unless method_defined?(:nuevo_metodo)
+  ```
+
+* **Intercepción de uso de ítems custom:** Para crear un consumible que no dependa de la base de datos de RPG Maker, **no** le asignes efectos mágicos artificiales. Debe tener:
+  * En la BD: Ocasión correspondiente (*Solo en Menú* o *Siempre*), Alcance (*El Usuario* o *1 Aliado*).
+  * En el código: Hookear `Game_BattlerBase#item_conditions_met?`, `Game_Battler#item_test` (para que devuelva `true` cuando detecte la etiqueta en la nota) y aplicar el efecto dentro de `item_apply` o `consume_item`.
+
+### 4.3. Reglas Inviolables de los Sellos de Condena (Muerte)
+
+* **Monstruos capturados y transferidos:** Un enemigo capturado en batalla que entra al equipo o se guarda en la PC mediante `MonsterCloner.clone_and_add` se inicializa con todos sus sellos intactos mediante `actor.init_sellos_alma`.
+* **Pérdida estricta de sellos:** La pérdida de sellos al morir (`add_new_state(death_state_id)`) está condicionada estrictamente a que el actor sea el **monstruo activo en el frente de batalla** (`$game_party.battle_members[0] == self`). Los monstruos en la reserva o en la PC que reciban daño indirecto o caigan debilitados fuera del combate activo **nunca** deben perder sellos de vida.
+* **Alma Quebrada:** Si `sellos_actuales <= 0`, el método `alma_quebrada?` devuelve `true`. Esta condición inhabilita al monstruo para participar en combates, aprender en el yunque, recibir curación de campamentos comunes o ser revivido con pociones convencionales. La única excepción son los objetos que contengan la etiqueta `[romper_cadalso]` o la red de seguridad del **Santuario** cuando no quedan más monstruos útiles en toda la partida.
+
+## 5. Tabla de Integración de Escenas y Ventanas
+
+La siguiente matriz documenta las escenas creadas o reescritas por los módulos del proyecto y las ventanas que componen su interfaz:
+
+| Escena | Módulos Involucrados | Ventanas Principales | Propósito y Controles Clave |
+| :--- | :--- | :--- | :--- |
+| `Scene_Battle` | 129, 130, 138, 139, 142, 144, 145, 175, 207 | `Window_BattleLog`, `Window_ActorCommand`, `Window_RelevoList`, `Window_CombatLogList`, `Window_InspeccionRival`, `Sprite_BattlePanel` | Combate 1v1 con relevos, menú contextual, registro histórico a 18pt, inspección del rival y visualización de pedestales. |
+| `Scene_MonsterPC` | 141 | `Window_PCBoxHeader`, `Window_PCGrid`, `Window_PCMiniPreview`, `Window_PCActionMenu`, `Window_PCDetailStats`, `Window_PCDetailSkillList` | Gestión de 200 monstruos en 8 cajas. `[Q/W]` cambia caja, `[Shift]` conmuta con equipo, `[Z]` abre menú contextual. |
+| `Scene_SkillChoice` | 129, 141 | `Window_SkillChoiceBanner`, `Window_SkillChoiceHelp`, `Window_SkillChoiceList`, `Window_SkillChoiceStats` | Aprendizaje de habilidades al subir de nivel (límite 5 técnicas). Permite olvidar una técnica existente o rechazar la nueva. |
+| `Scene_Talents` | 163 | `Window_TalentHeader2D`, `Window_TalentGrid2D`, `Window_TalentHelp2D`, `Window_TalentControles` | Asignación de puntos en los 3 Senderos (*Mártir, Verdugo, Hereje*). `[Q/W]` cambia sendero, `[Shift]` cambia monstruo, `[Z]` aprende. |
+| `Scene_ArbolPasivas` | 164, 165, 166 | `Window_ArbolCabecera`, `Window_ArbolDetalle`, `Window_ArbolControles`, `Window_ArbolConfirmar`, Viewport virtual (3028×3028) | Navegación 2D y compra en el Macro-Árbol de 200 nodos. `[Flechas]` mueven cursor, `[Q/W]` saltan cuadrante, `[Z]` compra. |
+| `Scene_Inventario` | 201 | `Window_InvCabecera`, `Window_InvCategorias`, `Window_InvLista`, `Window_InvDetalle`, `Window_InvControles`, `Window_InvActores` | Inventario gótico vertical con 5 categorías. `[Shift]` conmuta criterio de orden, `[A]` invierte sentido, `[Z]` usa consumible. |
+| `Scene_TiendaMercader` | 203 | `Window_TiendaCabecera`, `Window_TiendaComandos`, `Window_TiendaMercader`, `Window_TiendaLista`, `Window_TiendaDetalle`, `Window_TiendaCantidad` | Comercio temático. Solo lista lo que el mercader compra/vende. Muestra liquidez, carga de excedente y stock limitado. |
+| `Scene_Mineria` | 196 | `Window_MineriaJuego` | Minijuego de extracción en 3 fases de dificultad creciente. `[Z]` para detener el marcador en la zona de impacto verde. |
+| `Scene_TablonContratos` | 190 | `Window_ContratosList`, `Window_ContratoDetalle` | Gestión de misiones inquisitoriales de caza y entrega. `[Z]` jura el edicto o cobra la recompensa si los objetivos fueron purgados. |
+| `Scene_SigilAjustes` | 192 | `Window_SigilAjustesCabecera`, `Window_SigilAjustesList`, `Window_SigilAjustesDetalle`, `Window_SigilAjustesControles` | Menú de ajustes: ritmo de combate, carrera automática, volumen BGM/SE, formato de hora (12h/24h) y notación de calendario. |
+| `Scene_PeajeSangre` | 176, 183 | `Window_AltarParty` | Ritual obligatorio de entrada al Estrato I: elige qué monstruo del equipo entrega 1 Sello de Condena para cruzar el umbral. |
+| `Scene_BolsaExpedicion` | 176 | `Window_BolsaExpedicionList` | Consulta en tiempo real (tecla `[W]`) del oro, fragmentos y reliquias retenidos en riesgo dentro del Cadalso. |
+| `Scene_AltarSacrificio` | 174 | `Window_AltarParty`, `Window_AltarSkillPool`, `Window_AltarForgetSkill` | Pacto de sangre: sacrifica permanentemente 1 sello de vida para aprender artes prohibidas y coberturas avanzadas. |
+| `Scene_AltarReroll` | 174 | `Window_AltarParty` | Altar de la Esencia: muta proceduralmente la Naturaleza del monstruo seleccionado alterando sus bonificaciones de estadísticas. |
+| `Scene_AltarSagrado` | 174 | `Window_AltarParty` | Altar milagroso (1% de aparición): restaura 1 Sello de Condena perdido a un monstruo que conserve su vínculo vital. |
+
+---
+
+*Fin del documento de arquitectura maestra.*
