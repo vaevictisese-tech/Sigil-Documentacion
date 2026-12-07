@@ -65,65 +65,68 @@ El proyecto *Sigil* redefine por completo el motor base de RPG Maker VX Ace medi
 
 2. Catálogo de Scripts en Orden de Carga
  
+
 | N.º | Nombre del Script | Importancia | Conexiones y Dependencias Principales |
 | :--- | :--- | :--- | :--- |
-| 126 | `00_BASE_PANTALLA` | Crítico / Núcleo | `Graphics`, `Spriteset_Battle`, `Scene_Title`, `Scene_Map` |
-| 127 | `00_BASE_ETIQUETAS` | Crítico / Núcleo | Módulo `Etiquetas` (utilizado por el 100% de los scripts) |
-| 128 | `01_MODULO_CORE_MONSTRUOS` | Crítico / Núcleo | `Game_Actor`, `Game_Enemy`, `MonsterCloner`, `DataManager` |
-| 129 | `02_MODULO_MOTOR_COMBATE` | Crítico / Núcleo | `Scene_Battle`, `BattleManager`, `MonsterTypes`, `CombatLog` |
-| 130 | `03_MODULO_IA_ENEMIGO` | Sistema importante | `EnemyAI`, `Game_Enemy`, `BattleManager`, `MonsterTypes` |
-| 131 | `04_MODULO_PASIVAS` | Sistema importante | `PassiveManager`, `PassiveConfig`, `Game_BattlerBase`, `BattleManager` |
-| 132 | `05_MODULO_HABILIDADES_ESPECIALES` | Sistema importante | `Game_Battler`, `Game_BattlerBase`, `BattleManager`, `BalanceConfig` |
-| 134 | `06_MODULO_RANGOS_Y_ETAPAS` | Sistema importante | `RangoConfig`, `RangoSystem`, `Game_Actor`, `Game_Enemy` |
-| 135 | `31_MODULO_ESCALADO_ZONAS` | Sistema importante | `ZonaEscalado`, `Game_Player`, `Game_Enemy`, `DungeonManager` |
-| 136 | `33_MODULO_EXP_TACTICA` | Sistema importante | `LevelCap`, `Game_Actor`, `BattleManager`, `Sigil_LevelUpNotice` |
-| 138 | `07_MODULO_UI_Y_GRAFICOS_DARK_FANTASY` | UI / Ambientación | `BattleHUD`, `EtapaIconos`, `Window_Help`, `Sprite_BattlePanel` |
-| 139 | `08_MODULO_UI_DARK_FANTASY_GLOBAL` | UI / Ambientación | `DarkFantasyTheme`, `DarkFantasyWindow`, `Scene_MenuBase` |
-| 141 | `09_MODULO_SISTEMA_PC_POKEMON_DARK_FANTAS` | Sistema importante | `PCBoxConfig`, `Scene_MonsterPC`, `MonsterCloner` |
-| 142 | `10_MODULO_DESPERTAR` | Sistema importante | `DespertarConfig`, `Despertar`, `Game_Battler`, `Scene_Battle` |
-| 143 | `12_MODULO_CAPTURA` | Sistema importante | `CapturaConfig`, `Captura`, `CapturaVisual`, `Scene_Battle` |
-| 144 | `14_MODULO_RELIQUIAS_Y_EQUIPAMIENTO` | Sistema importante | `ReliquiasConfig`, `ReliquiaPool`, `Game_Actor`, `Scene_Equip` |
-| 145 | `15_MODULO_CLIMAS` | Sistema importante | `WeatherConfig`, `Sigil_FXGen`, `WeatherManager`, `Scene_Battle` |
-| 146 | `16_MODULO_CARAMELO_RARO` | Sistema importante | `CarameloRaro`, `Scene_ItemBase`, `LevelCap` |
-| 147 | `18_MODULO_SANTUARIO` | Sistema importante | `SantuarioConfig`, `Santuario`, `BattleManager`, `Scene_Map` |
-| 149 | `20_MODULO_PANTALLAS_OSCURAS` | UI / Ambientación | `PantallasConfig`, `Window_TitleCommand`, `Window_CarameloCantidad` |
-| 150 | `21_MODULO_COMODIDAD` | Utilidad / Debug | `Window_BattleLog`, `Scene_Skill`, `Scene_Equip` |
-| 151 | `22_MODULO_ESTADOS_VISIBLES` | UI / Ambientación | `BattleHUD`, `Sprite_BattlePanel` |
-| 152 | `23_MODULO_REGLAS_DE_ESTADOS` | Sistema importante | `ParalisisConfig`, `Paralisis`, `Game_Battler` |
-| 153 | `24_MODULO_AWAKENING_FX` | UI / Ambientación | `AwakeningFX`, `Sigil_FXGen`, `Scene_Battle` |
-| 155 | `26_MODULO_FLUIDEZ_Y_ANIMACIONES` | Utilidad / Debug | `AyudaCache`, `Window_Help`, `Scene_Battle` |
-| 156 | `27_MODULO_CAPTURA_SIGIL` | UI / Ambientación | `CapturaSigilConfig`, `CapturaVisual`, `Sigil_FXGen` |
-| 157 | `28_MODULO_MODIFICADORES` | UI / Ambientación | `BuffConfig`, `Modificadores`, `Sprite_BattlePanel` |
-| 158 | `29_MODULO_PASIVAS_NUEVAS` | Sistema importante | `PassiveManager`, `Game_Battler` (Transmutación Rúnica) |
-| 159 | `30_MODULO_SISTEMA_BUFFS_Y_DEBUFFS` | Sistema importante | `TacticalBuffs`, `Game_BattlerBase`, `Game_Battler` |
-| 160 | `13_MODULO_PRIORIDAD_Y_PROTECCION` | Sistema importante | `Prioridad`, `Proteccion`, `BattleManager`, `Scene_Battle` |
-| 163 | `32_MODULO_SISTEMA_DE_TALENTOS` | Sistema importante | `Sigil_Talents`, `Game_Actor`, `Scene_Talents`, `Scene_Menu` |
-| 164 | `32B_MODULO_ARBOL_DE_PASIVAS` | Sistema importante | `Sigil_Arbol` (Grafo estático, 200 nodos, validador) |
-| 165 | `32D_MODULO_ARBOL_COMPRAS` | Sistema importante | `Sigil_Arbol`, `Game_Actor` (Reglas y gasto de puntos) |
-| 166 | `32C_MODULO_ARBOL_VISOR` | UI / Ambientación | `Sigil_ArbolUI`, `Scene_ArbolPasivas`, Viewport virtual |
-| 170 | `MODULO_LUCES_Y_CICLOS_DIA_NOCHE` | UI / Ambientación | `LightingConfig`, `LightTextureCache`, `Game_System`, `Spriteset_Map` |
-| 171 | `MODULO_NIEBLAS_Y_NUBES` | UI / Ambientación | `NieblaConfig`, `NieblaProcedural`, `Spriteset_Map` |
-| 173 | `19_MODULO_BALANCE` | Crítico / Núcleo | `BalanceConfig`, `Game_Actor#param_base`, `Game_Battler#dano_base` |
-| 174 | `MODULO_ALTAR_RUNICO` | Sistema importante | `AltarConfig`, `DungeonAltar`, `DungeonRoom`, `Sprite_Character` |
-| 175 | `43_MODULO_INSPECCION` | UI / Ambientación | `InspeccionConfig`, `Inspeccion`, `Window_PartyCommand` |
-| 176 | `SISTEMA_MAZMORRA_NODAL` | Crítico / Núcleo | `DungeonConfig`, `DungeonManager`, `DungeonGraph`, `Game_Party` |
-| 177 | `34_MODULO_CANDIL_Y_SUMINISTROS` | Sistema importante | `CandilConfig`, `CandilInquisidor`, `Sprite_CandilHUD` |
-| 178 | `35_PARCHE_RETORNO_MENU_Y_LUZ_LIMPIA` | Utilidad / Debug | `Spriteset_Map`, `Scene_Map` (Eliminación de parpadeo 0 frames) |
-| 179 | `36_MODULO_GUARDADO_TACTICO` | Sistema importante | `SaveConfig`, `PuntoGuardado`, `Window_MenuCommand` |
-| 180 | `37_MODULO_PASILLOS_DINAMICOS` | Sistema importante | `PasillosConfig`, `DungeonHallway`, `Game_Event`, `Game_Player` |
-| 181 | `38_MODULO_EL_EJECUTOR` | Sistema importante | `EjecutorConfig`, `EjecutorManager`, `Game_Ejecutor` |
-| 182 | `39_MODULO_SUMINISTROS_Y_CARTOGRAMAS` | Sistema importante | `SuministrosHandler`, `CartogramasSystem`, `DungeonManager` |
-| 183 | `40_MODULO_GAME_FEEL_Y_TENSION` | UI / Ambientación | `GameFeelConfig`, `Game_Actor#perder_sello!` |
-| 185 | `44_MODULO_SISTEMAS_DE_JEFES` | Sistema importante | `BossSystemConfig`, `Game_Enemy` (Fases, multi-hit blindado) |
-| 186 | `45_MODULO_REVANCHAS_BOSSES` | Sistema importante | `RevanchasConfig`, `RevanchasBoss`, `ZonaEscalado` |
-| 190 | `41_SISTEMA_CONTRATOS_INQUISITORIALES` | Sistema importante | `ContratosConfig`, `ContratosManager`, `Scene_TablonContratos` |
-| 192 | `42_MODULO_MENU_AJUSTES` | UI / Ambientación | `Game_System`, `Scene_SigilAjustes`, `Window_SigilRelojMenu` |
-| 194 | `46_MODULO_ENCUENTROS_ROAMING` | Sistema importante | `RoamingConfig`, `RoamingSystem`, `Game_Event` |
-| 196 | `MODULO_MINERIA` | Sistema importante | `Mineria`, `Scene_Mineria`, `Sprite_MineriaNodo` |
-| 201 | `MODULO_INVENTARIO` | Crítico / Núcleo | `Inventario`, `Scene_Inventario`, `Scene_MenuBase` |
-| 203 | `MODULO_MERCADERES` | Sistema importante | `Mercaderes`, `Scene_TiendaMercader` |
-| 205 | `MODULO_OBJETOS_ESPECIALES` | Sistema importante | `FarolConfig`, `Window_CampamentoHoras`, `Scene_ItemBase` |
-| 207 | `17_MODULO_VISUAL_BATTLER` | UI / Ambientación | `VisualBattlerConfig`, `VisualBattler`, `Sprite_Battler` |
+| 126 | [`00_BASE_PANTALLA`](scripts/126_00_BASE_PANTALLA.rb) | Crítico / Núcleo | `Graphics`, `Spriteset_Battle`, `Scene_Title`, `Scene_Map` |
+| 127 | [`00_BASE_ETIQUETAS`](scripts/127_00_BASE_ETIQUETAS.rb) | Crítico / Núcleo | Módulo `Etiquetas` (utilizado por el 100% de los scripts) |
+| 128 | [`01_MODULO_CORE_MONSTRUOS`](scripts/128_01_MODULO_CORE_MONSTRUOS.rb) | Crítico / Núcleo | `Game_Actor`, `Game_Enemy`, `MonsterCloner`, `DataManager` |
+| 129 | [`02_MODULO_MOTOR_COMBATE`](scripts/129_02_MODULO_MOTOR_COMBATE.rb) | Crítico / Núcleo | `Scene_Battle`, `BattleManager`, `MonsterTypes`, `CombatLog` |
+| 130 | [`03_MODULO_IA_ENEMIGO`](scripts/130_03_MODULO_IA_ENEMIGO.rb) | Sistema importante | `EnemyAI`, `Game_Enemy`, `BattleManager`, `MonsterTypes` |
+| 131 | [`04_MODULO_PASIVAS`](scripts/131_04_MODULO_PASIVAS.rb) | Sistema importante | `PassiveManager`, `PassiveConfig`, `Game_BattlerBase`, `BattleManager` |
+| 132 | [`05_MODULO_HABILIDADES_ESPECIALES`](scripts/132_05_MODULO_HABILIDADES_ESPECIALES.rb) | Sistema importante | `Game_Battler`, `Game_BattlerBase`, `BattleManager`, `BalanceConfig` |
+| 134 | [`06_MODULO_RANGOS_Y_ETAPAS`](scripts/134_06_MODULO_RANGOS_Y_ETAPAS.rb) | Sistema importante | `RangoConfig`, `RangoSystem`, `Game_Actor`, `Game_Enemy` |
+| 135 | [`31_MODULO_ESCALADO_ZONAS`](scripts/135_31_MODULO_ESCALADO_ZONAS.rb) | Sistema importante | `ZonaEscalado`, `Game_Player`, `Game_Enemy`, `DungeonManager` |
+| 136 | [`33_MODULO_EXP_TACTICA`](scripts/136_33_MODULO_EXP_TACTICA.rb) | Sistema importante | `LevelCap`, `Game_Actor`, `BattleManager`, `Sigil_LevelUpNotice` |
+| 138 | [`07_MODULO_UI_Y_GRAFICOS_DARK_FANTASY`](scripts/138_07_MODULO_UI_Y_GRAFICOS_DARK_FANTASY.rb) | UI / Ambientación | `BattleHUD`, `EtapaIconos`, `Window_Help`, `Sprite_BattlePanel` |
+| 139 | [`08_MODULO_UI_DARK_FANTASY_GLOBAL`](scripts/139_08_MODULO_UI_DARK_FANTASY_GLOBAL.rb) | UI / Ambientación | `DarkFantasyTheme`, `DarkFantasyWindow`, `Scene_MenuBase` |
+| 141 | [`09_MODULO_SISTEMA_PC_POKEMON_DARK_FANTAS`](scripts/141_09_MODULO_SISTEMA_PC_POKEMON_DARK_FANTAS.rb) | Sistema importante | `PCBoxConfig`, `Scene_MonsterPC`, `MonsterCloner` |
+| 142 | [`10_MODULO_DESPERTAR`](scripts/142_10_MODULO_DESPERTAR.rb) | Sistema importante | `DespertarConfig`, `Despertar`, `Game_Battler`, `Scene_Battle` |
+| 143 | [`12_MODULO_CAPTURA`](scripts/143_12_MODULO_CAPTURA.rb) | Sistema importante | `CapturaConfig`, `Captura`, `CapturaVisual`, `Scene_Battle` |
+| 144 | [`14_MODULO_RELIQUIAS_Y_EQUIPAMIENTO`](scripts/144_14_MODULO_RELIQUIAS_Y_EQUIPAMIENTO.rb) | Sistema importante | `ReliquiasConfig`, `ReliquiaPool`, `Game_Actor`, `Scene_Equip` |
+| 145 | [`15_MODULO_CLIMAS`](scripts/145_15_MODULO_CLIMAS.rb) | Sistema importante | `WeatherConfig`, `Sigil_FXGen`, `WeatherManager`, `Scene_Battle` |
+| 146 | [`16_MODULO_CARAMELO_RARO`](scripts/146_16_MODULO_CARAMELO_RARO.rb) | Sistema importante | `CarameloRaro`, `Scene_ItemBase`, `LevelCap` |
+| 147 | [`18_MODULO_SANTUARIO`](scripts/147_18_MODULO_SANTUARIO.rb) | Sistema importante | `SantuarioConfig`, `Santuario`, `BattleManager`, `Scene_Map` |
+| 149 | [`20_MODULO_PANTALLAS_OSCURAS`](scripts/149_20_MODULO_PANTALLAS_OSCURAS.rb) | UI / Ambientación | `PantallasConfig`, `Window_TitleCommand`, `Window_CarameloCantidad` |
+| 150 | [`21_MODULO_COMODIDAD`](scripts/150_21_MODULO_COMODIDAD.rb) | Utilidad / Debug | `Window_BattleLog`, `Scene_Skill`, `Scene_Equip` |
+| 151 | [`22_MODULO_ESTADOS_VISIBLES`](scripts/151_22_MODULO_ESTADOS_VISIBLES.rb) | UI / Ambientación | `BattleHUD`, `Sprite_BattlePanel` |
+| 152 | [`23_MODULO_REGLAS_DE_ESTADOS`](scripts/152_23_MODULO_REGLAS_DE_ESTADOS.rb) | Sistema importante | `ParalisisConfig`, `Paralisis`, `Game_Battler` |
+| 153 | [`24_MODULO_AWAKENING_FX`](scripts/153_24_MODULO_AWAKENING_FX.rb) | UI / Ambientación | `AwakeningFX`, `Sigil_FXGen`, `Scene_Battle` |
+| 155 | [`26_MODULO_FLUIDEZ_Y_ANIMACIONES`](scripts/155_26_MODULO_FLUIDEZ_Y_ANIMACIONES.rb) | Utilidad / Debug | `AyudaCache`, `Window_Help`, `Scene_Battle` |
+| 156 | [`27_MODULO_CAPTURA_SIGIL`](scripts/156_27_MODULO_CAPTURA_SIGIL.rb) | UI / Ambientación | `CapturaSigilConfig`, `CapturaVisual`, `Sigil_FXGen` |
+| 157 | [`28_MODULO_MODIFICADORES`](scripts/157_28_MODULO_MODIFICADORES.rb) | UI / Ambientación | `BuffConfig`, `Modificadores`, `Sprite_BattlePanel` |
+| 158 | [`29_MODULO_PASIVAS_NUEVAS`](scripts/158_29_MODULO_PASIVAS_NUEVAS.rb) | Sistema importante | `PassiveManager`, `Game_Battler` (Transmutación Rúnica) |
+| 159 | [`30_MODULO_SISTEMA_BUFFS_Y_DEBUFFS`](scripts/159_30_MODULO_SISTEMA_BUFFS_Y_DEBUFFS.rb) | Sistema importante | `TacticalBuffs`, `Game_BattlerBase`, `Game_Battler` |
+| 160 | [`13_MODULO_PRIORIDAD_Y_PROTECCION`](scripts/160_13_MODULO_PRIORIDAD_Y_PROTECCION.rb) | Sistema importante | `Prioridad`, `Proteccion`, `BattleManager`, `Scene_Battle` |
+| 163 | [`32_MODULO_SISTEMA_DE_TALENTOS`](scripts/163_32_MODULO_SISTEMA_DE_TALENTOS.rb) | Sistema importante | `Sigil_Talents`, `Game_Actor`, `Scene_Talents`, `Scene_Menu` |
+| 164 | [`32B_MODULO_ARBOL_DE_PASIVAS`](scripts/164_32B_MODULO_ARBOL_DE_PASIVAS.rb) | Sistema importante | `Sigil_Arbol` (Grafo estático, 200 nodos, validador) |
+| 165 | [`32D_MODULO_ARBOL_COMPRAS`](scripts/165_32D_MODULO_ARBOL_COMPRAS.rb) | Sistema importante | `Sigil_Arbol`, `Game_Actor` (Reglas y gasto de puntos) |
+| 166 | [`32C_MODULO_ARBOL_VISOR`](scripts/166_32C_MODULO_ARBOL_VISOR.rb) | UI / Ambientación | `Sigil_ArbolUI`, `Scene_ArbolPasivas`, Viewport virtual |
+| 170 | [`MODULO_LUCES_Y_CICLOS_DIA_NOCHE`](scripts/170_MODULO_LUCES_Y_CICLOS_DIA_NOCHE.rb) | UI / Ambientación | `LightingConfig`, `LightTextureCache`, `Game_System`, `Spriteset_Map` |
+| 171 | [`MODULO_NIEBLAS_Y_NUBES`](scripts/171_MODULO_NIEBLAS_Y_NUBES.rb) | UI / Ambientación | `NieblaConfig`, `NieblaProcedural`, `Spriteset_Map` |
+| 173 | [`19_MODULO_BALANCE`](scripts/173_19_MODULO_BALANCE.rb) | Crítico / Núcleo | `BalanceConfig`, `Game_Actor#param_base`, `Game_Battler#dano_base` |
+| 174 | [`MODULO_ALTAR_RUNICO`](scripts/174_MODULO_ALTAR_RUNICO.rb) | Sistema importante | `AltarConfig`, `DungeonAltar`, `DungeonRoom`, `Sprite_Character` |
+| 175 | [`43_MODULO_INSPECCION`](scripts/175_43_MODULO_INSPECCION.rb) | UI / Ambientación | `InspeccionConfig`, `Inspeccion`, `Window_PartyCommand` |
+| 176 | [`SISTEMA_MAZMORRA_NODAL`](scripts/176_SISTEMA_MAZMORRA_NODAL.rb) | Crítico / Núcleo | `DungeonConfig`, `DungeonManager`, `DungeonGraph`, `Game_Party` |
+| 177 | [`34_MODULO_CANDIL_Y_SUMINISTROS`](scripts/177_34_MODULO_CANDIL_Y_SUMINISTROS.rb) | Sistema importante | `CandilConfig`, `CandilInquisidor`, `Sprite_CandilHUD` |
+| 178 | [`35_PARCHE_RETORNO_MENU_Y_LUZ_LIMPIA`](scripts/178_35_PARCHE_RETORNO_MENU_Y_LUZ_LIMPIA.rb) | Utilidad / Debug | `Spriteset_Map`, `Scene_Map` (Eliminación de parpadeo 0 frames) |
+| 179 | [`36_MODULO_GUARDADO_TACTICO`](scripts/179_36_MODULO_GUARDADO_TACTICO.rb) | Sistema importante | `SaveConfig`, `PuntoGuardado`, `Window_MenuCommand` |
+| 180 | [`37_MODULO_PASILLOS_DINAMICOS`](scripts/180_37_MODULO_PASILLOS_DINAMICOS.rb) | Sistema importante | `PasillosConfig`, `DungeonHallway`, `Game_Event`, `Game_Player` |
+| 181 | [`38_MODULO_EL_EJECUTOR`](scripts/181_38_MODULO_EL_EJECUTOR.rb) | Sistema importante | `EjecutorConfig`, `EjecutorManager`, `Game_Ejecutor` |
+| 182 | [`39_MODULO_SUMINISTROS_Y_CARTOGRAMAS`](scripts/182_39_MODULO_SUMINISTROS_Y_CARTOGRAMAS.rb) | Sistema importante | `SuministrosHandler`, `CartogramasSystem`, `DungeonManager` |
+| 183 | [`40_MODULO_GAME_FEEL_Y_TENSION`](scripts/183_40_MODULO_GAME_FEEL_Y_TENSION.rb) | UI / Ambientación | `GameFeelConfig`, `Game_Actor#perder_sello!` |
+| 185 | [`44_MODULO_SISTEMAS_DE_JEFES`](scripts/185_44_MODULO_SISTEMAS_DE_JEFES.rb) | Sistema importante | `BossSystemConfig`, `Game_Enemy` (Fases, multi-hit blindado) |
+| 186 | [`45_MODULO_REVANCHAS_BOSSES`](scripts/186_45_MODULO_REVANCHAS_BOSSES.rb) | Sistema importante | `RevanchasConfig`, `RevanchasBoss`, `ZonaEscalado` |
+| 190 | [`41_SISTEMA_CONTRATOS_INQUISITORIALES`](scripts/190_41_SISTEMA_CONTRATOS_INQUISITORIALES.rb) | Sistema importante | `ContratosConfig`, `ContratosManager`, `Scene_TablonContratos` |
+| 192 | [`42_MODULO_MENU_AJUSTES`](scripts/192_42_MODULO_MENU_AJUSTES.rb) | UI / Ambientación | `Game_System`, `Scene_SigilAjustes`, `Window_SigilRelojMenu` |
+| 194 | [`46_MODULO_ENCUENTROS_ROAMING`](scripts/194_46_MODULO_ENCUENTROS_ROAMING.rb) | Sistema importante | `RoamingConfig`, `RoamingSystem`, `Game_Event` |
+| 196 | [`MODULO_MINERIA`](scripts/196_MODULO_MINERIA.rb) | Sistema importante | `Mineria`, `Scene_Mineria`, `Sprite_MineriaNodo` |
+| 201 | [`MODULO_INVENTARIO`](scripts/201_MODULO_INVENTARIO.rb) | Crítico / Núcleo | `Inventario`, `Scene_Inventario`, `Scene_MenuBase` |
+| 203 | [`MODULO_MERCADERES`](scripts/203_MODULO_MERCADERES.rb) | Sistema importante | `Mercaderes`, `Scene_TiendaMercader` |
+| 205 | [`MODULO_OBJETOS_ESPECIALES`](scripts/205_MODULO_OBJETOS_ESPECIALES.rb) | Sistema importante | `FarolConfig`, `Window_CampamentoHoras`, `Scene_ItemBase` |
+| 207 | [`17_MODULO_VISUAL_BATTLER`](scripts/207_17_MODULO_VISUAL_BATTLER.rb) | UI / Ambientación | `VisualBattlerConfig`, `VisualBattler`, `Sprite_Battler` |
+
+
 
 Descripción Detallada por Script
 
